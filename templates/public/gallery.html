@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ collection.name }} (Public) – Custom Collectibles{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h1>{{ collection.name }}</h1>
+    <p class="text-muted">Shared by <strong>{{ collection.owner_name }}</strong></p>
+    {% if collection.description %}<p>{{ collection.description }}</p>{% endif %}
+</div>
+
+{% if items %}
+<div class="row g-3">
+    {% for item in items %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            {% if item.images %}
+            <img src="{{ url_for('static', filename='uploads/' + item.images[0]) }}"
+                 class="card-img-top" alt="{{ item.name }}" style="height:200px;object-fit:cover;">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ item.name }}</h5>
+                {% if item.custom_fields %}
+                <ul class="list-unstyled small">
+                    {% for f in item.custom_fields %}
+                    <li><strong>{{ f.field_name }}:</strong> {{ f.value }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">This collection has no items yet.</div>
+{% endif %}
+{% endblock %}

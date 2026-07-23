@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Search – Custom Collectibles{% endblock %}
+{% block content %}
+<h1 class="mb-4">Search Results for “{{ query }}”</h1>
+
+{% if results.collections or results.items %}
+    {% if results.collections %}
+    <h4>Collections</h4>
+    <ul>
+        {% for col in results.collections %}
+        <li><a href="{{ url_for('public.gallery', collection_id=col._id) }}">{{ col.name }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if results.items %}
+    <h4 class="mt-4">Items</h4>
+    <ul>
+        {% for item in results.items %}
+        <li>{{ item.name }}
+            {% if item.custom_fields %}
+                <small class="text-muted">
+                    ({% for f in item.custom_fields %}{{ f.field_name }}: {{ f.value }}{% if not loop.last %}, {% endif %}{% endfor %})
+                </small>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+{% else %}
+<div class="alert alert-secondary">No results found.</div>
+{% endif %}
+{% endblock %}

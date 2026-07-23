@@ -1,0 +1,12 @@
+body {
+    background-color: #f8f9fa;
+}
+.card {
+    border: none;
+}
+.navbar-brand {
+    letter-spacing: 0.5px;
+}
+.field-row {
+    align-items: center;
+}
